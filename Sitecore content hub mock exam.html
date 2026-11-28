@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sitecore Content Hub Administration &amp; Developer Mock Exam (120 Questions)</title>
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--text:#1f2937;--muted:#5b6472;--line:#e5e7eb;--pri:#2563eb;--on-pri:#fff;--soft:#eff6ff;--ok:#15803d;--ok-bg:#ecfdf3;--bad:#b91c1c;--bad-bg:#fef2f2;--warn:#92400e;--warn-bg:#fffbeb;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f141c;--card:#19202b;--text:#e6e9ef;--muted:#9aa5b5;--line:#303a49;--pri:#7aa7ff;--on-pri:#0b1220;--soft:#1d2b45;--ok:#5ee08a;--ok-bg:#12291d;--bad:#ff8f8f;--bad-bg:#33191c;--warn:#f6c76a;--warn-bg:#30260f;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:20px 16px 48px}
+.wrap{max-width:860px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-left:5px solid var(--pri)}
+h1{font-size:1.2rem}h2{font-size:1.05rem;margin-bottom:10px}
+.muted{color:var(--muted);font-size:.875rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{background:var(--pri);color:var(--on-pri);border:1px solid var(--pri);border-radius:7px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:.92rem}
+.btn.alt{background:transparent;color:var(--text);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+select,input[type=number],input[type=search],textarea{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 10px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:12px}.stat b{display:block;font-size:1.5rem}
+fieldset{border:0}legend{font-weight:700;margin-bottom:8px}
+.pick{display:block;border:1px solid var(--line);border-radius:8px;padding:12px;cursor:pointer}
+.pick:has(input:checked){border-color:var(--pri);background:var(--soft)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.875rem}
+.bar{height:7px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.tag{background:var(--soft);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600}
+.qtext{font-size:1.12rem;font-weight:600;margin:14px 0}
+.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 12px;margin-bottom:9px;cursor:pointer;overflow-wrap:anywhere}
+.opt input{margin-top:6px}.opt>span.t{flex:1}
+.opt.sel{border-color:var(--pri);background:var(--soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.out .t{text-decoration:line-through;opacity:.5}
+.x{background:none;border:0;cursor:pointer;color:var(--muted);padding:0 4px}
+.box{border-radius:8px;padding:12px 14px;margin:12px 0;border:1px solid var(--line);border-left-width:5px}
+.box.ok{border-color:var(--ok);background:var(--ok-bg)}.box.bad{border-color:var(--bad);background:var(--bad-bg)}
+.box.info{border-color:var(--pri);background:var(--soft)}.box.warn{border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:12px;max-height:230px;overflow:auto;padding:3px}
+.palette button{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:6px 0;cursor:pointer;font-size:.85rem;position:relative}
+.palette .done{background:var(--soft);border-color:var(--pri)}.palette .ok{background:var(--ok-bg);border-color:var(--ok)}.palette .bad{background:var(--bad-bg);border-color:var(--bad)}
+.palette .cur{outline:2px solid var(--text)}.palette .flag::after{content:"⚑";position:absolute;top:-4px;right:1px;color:var(--warn);font-size:.8rem}
+summary{cursor:pointer;font-weight:600}
+.score{font-size:3rem;font-weight:800;line-height:1.1}
+.dom{margin-bottom:10px;font-size:.9rem}
+.item{border-top:1px solid var(--line);padding:14px 0}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}.timer.low{color:var(--bad)}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:20px;max-width:380px;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+@media(max-width:520px){.card{padding:14px}}
+@media print{.noprint,header{display:none}body{background:#fff}.card{border:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="card"><div><h1>Content Hub Practice Exam</h1><div class="muted">Administration &amp; Developer · 120 questions</div></div><button class="btn alt" onclick="toggleTheme()">◐ Theme</button></header>
+<main id="app"></main>
+</div>
+<dialog id="dlg"><form method="dialog"><p id="dlgMsg" style="margin-bottom:16px"></p><div class="row" style="justify-content:flex-end"><button class="btn alt" value="no">Cancel</button><button class="btn" value="yes">OK</button></div></form></dialog>
+<script>
+// ===== QUESTION BANK (add or edit questions here; answer is 0=A ... 3=D) =====
+const examQuestions = [
+  // --- Section 1: Core 72 Questions (with Q71 & Q72 corrections) ---
+  {
+    q: "Which framework does the Content Hub use to automatically respond to changes in entity state?",
+    options: ["Triggers and Actions", "External page component", "Metadata processing scripts", "Action scripts"],
+    answer: 0,
+    exp: "Triggers monitor entity modifications and invoke configured Actions (such as scripts, webhooks, or Service Bus messages) when event conditions are satisfied."
+  },
+  {
+    q: "An action script runs when an asset is rejected on the asset detail page. The script references the rejected asset through \"rejectedAsset\", implemented via the IAssetEntity interface. During the process, the rejected asset's title is updated. Which method saves the new title of the rejected asset to CH storage?",
+    options: ["await MClient.Entities.SaveAsync(rejectedAsset);", "await MClient.Entities.Save(rejectedAsset);", "await MClient.SaveAsync(rejectedAsset);", "MClient.Save(rejectedAsset);"],
+    answer: 0,
+    exp: "The Web SDK manages persistence via the IEntitiesClient interface using the asynchronous method `await MClient.Entities.SaveAsync(entity);`."
+  },
+  {
+    q: "It is necessary to run an internal script when an asset is archived. The actions framework provides several different endpoints to route the data entity generated when a trigger fires in response to a change in entity state in the Content Hub. Which type of action can be used to run a script with this data in its context?",
+    options: ["Start state machine", "Azure service bus", "Action scripts", "Reporting Channel"],
+    answer: 2,
+    exp: "Action script actions directly execute custom C# code written within Content Hub and receive execution context (like Context.TargetId and Context.Target)."
+  },
+  {
+    q: "Which method in the IEntity interface can be used to update a member of M.Asset that is an option list?",
+    options: ["SetOptionValue(...)", "SetRelation(...)", "SetOptionListValue(...)", "SetPropertyValue(...)"],
+    answer: 2,
+    exp: "For option list property members, the specialized SDK method `SetOptionListValue(...)` assigns the selected option keys."
+  },
+  {
+    q: "An External page component can be configured to subscribe to various system events. Which entity event is used to run a process after an asset was uploaded by a user on the Create page?",
+    options: ["ENTITY CHANGED", "ENTITY_CREATED", "ENTITY_REFRESHED", "ENTITY_SAVED"],
+    answer: 1,
+    exp: "Uploading a new file creates a new entity in the system, dispatching the `ENTITY_CREATED` event to subscribed UI components."
+  },
+  {
+    q: "A developer is writing an action script and considering whether using SaveAsync on an entity is necessary. When a trigger fires, which execution phase of an in-process operation the SaveAsync method in a script is redundant?",
+    options: ["Pre-commit", "Validation", "Post", "Audit"],
+    answer: 0,
+    exp: "In the Pre-commit phase, changes made to `Context.Target` are written automatically during the subsequent transactional database commit; calling `SaveAsync` is redundant and can cause deadlock."
+  },
+  {
+    q: "According to the requirements, users should get notified by email when an asset is rejected. Asset metadata, such as the reason for rejection, should appear in the body of an email. Which method of the IMailTemplateHelper interface should be used for this purpose?",
+    options: ["SetBody(...)", "SyncTemplate Variables(...)", "SetHeaders(...)", "SetTemplateVariables(...)"],
+    answer: 3,
+    exp: "`IMailTemplateHelper.SetTemplateVariables(...)` accepts key-value pairs used to substitute variable placeholders inside mail templates."
+  },
+  {
+    q: "Which member of the metadata processing script context is used to access the meta data extracted when a media file is added to the DAM?",
+    options: ["Asset", "Media", "File", "MetadataProperties"],
+    answer: 3,
+    exp: "Metadata processing scripts expose extracted EXIF/IPTC/XMP values via the `MetadataProperties` dictionary on the script context."
+  },
+  {
+    q: "Choose which type of content is placed in an external page component.",
+    options: ["JavaScript only", "HTML + JavaScript + CSS", "C# + JavaScript", "HTML & CSS only"],
+    answer: 1,
+    exp: "External page components render client-side web code consisting of HTML, CSS, and JavaScript (often pulling in frameworks like Vue or React)."
+  },
+  {
+    q: "To display an external calendar on the asset detail page, a developer plans to use a Vue.js app. Which of the following components can be used to do this?",
+    options: ["External page component", "HTML component", "Chart component", "State machine viewer"],
+    answer: 0,
+    exp: "The External page component allows developers to host custom JavaScript applications (such as Vue.js or React) directly inside Content Hub portal pages."
+  },
+  {
+    q: "Which would be the first phase executed after an in-process trigger is fired?",
+    options: ["Audit", "Post-commit", "Pre-commit", "Validation"],
+    answer: 2,
+    exp: "In-process triggers execute in the order: Pre-commit -> (Commit) -> Post-commit -> Audit."
+  },
+  {
+    q: "Which of the following statements will write the value of the string type variable_Title to the script's log as an informational format message?",
+    options: ["MClient.Logger.Warn ($\"Asset title is {_Title}\");", "MClient.Logger.Error ($\"Asset title is {Title}\");", "MClient.Logger.Info($\"Asset title is {_Title}\");", "MClient.Logger.Message ($\"Asset title is Title}\");"],
+    answer: 2,
+    exp: "`MClient.Logger.Info(...)` is the SDK standard method for logging informational diagnostic output visible in the script logs."
+  },
+  {
+    q: "An action script named GetAssetData will be run from the Asset detail page when the user clicks an entity operation button. Which of the following supplies the id of asset?",
+    options: ["Context.TargetId", "Context.Id", "Context.TargetId.HasValue", "Context.Target"],
+    answer: 0,
+    exp: "When triggered from an entity operation button on a detail page, `Context.TargetId` holds the `long?` ID of the active target entity."
+  },
+  {
+    q: "A user wanted to reuse an existing approved asset for a new marketing campaign and created a draft of that asset. What is the initial final life cycle status of the draft asset?",
+    options: ["Created", "UnderReview", "Draft", "Approved"],
+    answer: 0,
+    exp: "Creating a draft forks a copy of the asset back into the initial lifecycle status: `Created`."
+  },
+  {
+    q: "A user wants to add a new Property member to the M.Asset definition to store a single item chosen from a list. Which type should be used for this Property?",
+    options: ["Option List", "String", "Relation", "Taxonomy"],
+    answer: 0,
+    exp: "When creating a **Property** member that holds a selected item from a simple, non-relational choice list, an Option List property is used."
+  },
+  {
+    q: "A reviewer is unhappy with the asset submitted for review and sends it back for rework. The asset is now on the Create page. What is the final life cycle status of this asset?",
+    options: ["Deleted", "Archived", "Rejected", "Created"],
+    answer: 3,
+    exp: "Rejecting an asset resets its `M.FinalLifeCycleStatus` back to `Created` and returns it to the author's Create page."
+  },
+  {
+    q: "In Content Hub, a SHA-256 checksum (hash code) is used to check whether an asset has a duplicate in the system. What entity definition stores the SHA-256 checksum?",
+    options: ["M.Annotation", "M.AssetType", "M.AssetMetaData", "M.File"],
+    answer: 3,
+    exp: "`M.File` represents the physical binary file attached to an asset and holds file system attributes like file size and SHA-256 checksum."
+  },
+  {
+    q: "Which member type in an entity definition can be used for a faceted search in the Content Hub search component?",
+    options: ["Taxonomies and Relations only", "Only Taxonomies", "Taxonomies and Properties", "Option list properties only"],
+    answer: 1,
+    exp: "In standard Content Hub search component facet configurations, faceted filtering is restricted to Taxonomy entities."
+  },
+  {
+    q: "Which entity definitions provide the asset collections functionality in Content Hub schema?",
+    options: ["M.Collection and M.File", "M.ContentCollection and M.Asset", "M.Collection and M.Asset", "M.ContentCollection and M.Content"],
+    answer: 2,
+    exp: "Collections are modeled using `M.Collection`, linked via a Many-to-Many relation to `M.Asset`."
+  },
+  {
+    q: "Some assets in Content Hub are archived and therefore seldom accessed. Where does Content Hub cloud storage place files associated with such assets?",
+    options: ["Cold tier blob", "OCH Application Local Storage", "Hot tier blob", "Mixed tier blob"],
+    answer: 0,
+    exp: "Content Hub uses Azure Blob Storage lifecycle management to tier rarely accessed and archived media files into Cold tier blob storage."
+  },
+  {
+    q: "A user adds a new jpg-file to the DAM. The metadata is automatically extracted. Which entity definition is used to store this metadata?",
+    options: ["M.AssetMedia", "M.Asset", "M.AssetType", "M.Annotation"],
+    answer: 1,
+    exp: "Extracted file metadata properties (dimensions, DPI, color space, title, etc.) are written directly onto the `M.Asset` entity."
+  },
+  {
+    q: "An asset is removed from the Assets page and placed in the Trash using the \"Move to trash\" operation. What is the final life cycle status of this asset?",
+    options: ["Trash", "Archived", "Deleted", "Rejected"],
+    answer: 2,
+    exp: "Trashing an asset is a soft-delete operation that changes its `FinalLifeCycleStatus` to `Deleted`."
+  },
+  {
+    q: "Several successfully processed assets have been selected for Excel export. This export should include a download link to the original rendition; however, no hyperlinks are found in the exported Excel file. A valid export profile for M.Asset exists. Which of the following is the reason for this?",
+    options: ["The assets selected for export have not been configured for gateway download.", "The export profile for public link entity is missing.", "The assets selected for export need their renditions refreshed.", "The assets selected for export have not yet had any valid public links generated for the preview rendition."],
+    answer: 3,
+    exp: "Hyperlink downloads in Excel exports depend on the existence of valid, generated Public Links for preview/original renditions."
+  },
+  {
+    q: "A validation script was introduced to validate fields upon asset creation. Which one of the following statements is correct?",
+    options: ["Validation scripts do not execute during Excel import.", "Excel import cannot be executed without a validation script.", "An import job will fail if the validation requirements are not met.", "Validation requirements concern only asset entities."],
+    answer: 2,
+    exp: "Data validation scripts execute across all ingestion channels, including Excel imports; any validation failure causes the import job to fail."
+  },
+  {
+    q: "An export of selected approved assets was performed. Only the filename, title, description, and asset type were required, however, all properties and the system data were retrieved. Which of the following is the reason for this?",
+    options: ["The M.Asset definition requires the \"Taxonomy-enabled definition\" setting enabled.", "There was no default profile for M.Asset present in the Content Hub.", "There is no other possibility to export approved assets.", "The M.Asset definition requires the \"Allow manual sorting\" setting on the schema definition."],
+    answer: 1,
+    exp: "Without a designated default export profile configured for `M.Asset`, Content Hub falls back to exporting all entity properties and system fields."
+  },
+  {
+    q: "Which of the following portal pages contains a creation component that can be used to import data from an MS-Excel workbook when enabled?",
+    options: ["Review", "Create", "Assets", "Asset detail"],
+    answer: 1,
+    exp: "The Create page features the Creation component, which provides options to upload new files or import entity data from Excel workbooks."
+  },
+  {
+    q: "Which three conditions must be met by an Excel worksheet for it to be used to import assets to the DAM?",
+    options: [
+      "The file name must be set to match the entity type, \"M.Asset\", a sheet named \"Title\" and a column named \"File\" must be present",
+      "The tab name must be set to match the entity type, \"M.Asset\"; a column named \"FileName\" and a column named \"Title\", must each be present.",
+      "The tab name must be set to match the entity type, \"M.Asset\"; a column named \"File\", and a column named \"Title\", must each be present",
+      "The tab name must be set to match the entity type, \"M.Asset\", a column named \"Location\", and a column named \"Title\", must be each present."
+    ],
+    answer: 2,
+    exp: "Content Hub requires the sheet (tab) name to match the target definition (`M.Asset`) and requires both `File` and `Title` columns to process asset records."
+  },
+  {
+    q: "An Excel file intended for import contains one worksheet named M.Asset. It has 50 rows, representing 50 new assets being added to the DAM. There are no custom renditions defined in the DAM where the import is being run. None of the assets are types associated with \"Extract archives\", \"Vision\", or \"VideoAI\" processing. In total, how many PROCESSING jobs will result from this \"Import Excel\" operation?",
+    options: ["100", "50", "101", "150"],
+    answer: 1,
+    exp: "Each row in the Excel import creates one asset entity and schedules exactly 1 background processing job to fetch the file and extract its metadata."
+  },
+  {
+    q: "Which of the following functionalities are part of Content Hub Upload client?",
+    options: ["Create asset, create entity, update entity definition", "Create entity definition", "Package import, create asset, update asset file", "Package import, package export"],
+    answer: 2,
+    exp: "The Upload client manages package imports, uploading files to create new assets, and updating existing asset binary files."
+  },
+  {
+    q: "For the M.Asset entity definition, a new property is added to store multi-line text describing a marketing goal. The \"Marketing goal\" field must be filled in when users submit an asset for review or publish an asset. What validation rule should be implemented when enabling the \"Required\" setting for this member?",
+    options: [
+      "FinalLifeCycleStatusToAsset ANY (UnderReview) AND ContentRepositoryToAsset ANY (Standard)",
+      "FinalLifeCycleStatusToAsset ANY (Created) AND ContentRepositoryToAsset ANY (Standard)",
+      "FinalLifeCycleStatusToAsset ANY (UnderReview, Approved) AND ContentRepositoryToAsset ANY (Standard)",
+      "FinalLifeCycleStatusToAsset ANY (Created, Approved) AND ContentRepositoryToAsset ANY (Standard)"
+    ],
+    answer: 2,
+    exp: "Conditional mandatory validation rules must enforce that the field cannot be blank once an asset enters `UnderReview` or `Approved` statuses in the Standard repository."
+  },
+  {
+    q: "An administrator created a custom entity definition named \"Conference,\" and a cover image should be displayed on the Conference detail page. A new relation, \"ConferenceToCoverImage,\" links Conference to M.Asset. What setting of this relation enables the display of associated media in an image viewer component on the detail page?",
+    options: ["Secured: Toggled on", "Path relation: Toggled on", "Is Rendition relation: Toggled on", "Taxonomy relation: Toggled on"],
+    answer: 2,
+    exp: "Toggling 'Is Rendition relation' designates that the related asset's rendition (thumbnail/preview) serves as the visual display for the parent entity."
+  },
+  {
+    q: "The Creation component on a search page for \"Conference\" entities needs a portal page for creating new Conferences. This portal page will be displayed as a pop-up. Which page type should be used?",
+    options: ["A blank page containing an external component", "A detail page containing an entity detail component", "A template containing an external component", "A blank page containing an entity detail component"],
+    answer: 3,
+    exp: "Pop-up creation modals require a blank page hosting an Entity Detail component configured with the required creation fields."
+  },
+  {
+    q: "For the non-taxonomy definition \"Conference,\" a relationship named \"ConferenceToAsset\" is introduced to establish links between Conferences and Assets. Conferences can be associated with multiple Assets, some of which may also be linked to other Conferences. What is the correct cardinality for this relationship?",
+    options: ["One M.Asset to Many \"Conference\"", "One \"Conference\" to One M.Asset", "One \"Conference\" to Many M.Asset", "Many \"Conference\" to Many M.Asset"],
+    answer: 3,
+    exp: "Because multiple conferences can link to multiple assets and vice versa, the relation requires Many-to-Many cardinality."
+  },
+  {
+    q: "In which of the following scenarios would an option list member be the best choice to store text values selected from a list?",
+    options: [
+      "Its data must be stored as an entity's property and should be located with a full text search.",
+      "Its data must be stored in a related entity and should not be located with a full text search.",
+      "Its data must be stored in Azure cloud storage as a JSON file.",
+      "Its data must be stored in a related taxonomy and should be located via full text search."
+    ],
+    answer: 0,
+    exp: "Option lists are property-level members (not standalone entities) whose string values are stored on the entity and indexed in full-text search."
+  },
+  {
+    q: "A new member is needed for the M.Asset definition, allowing users to select a single item from a list that may include categories with subcategories or standalone items. This member will be used in a security policy rule for a user group. Which member type should be used?",
+    options: ["Property: Option list", "Taxonomy", "Relation", "Property: JSON"],
+    answer: 1,
+    exp: "Only Taxonomies support both hierarchical nesting (subcategories) and integration into Security Policy rules."
+  },
+  {
+    q: "A new non-taxonomy definition \"Conference\" is related to M.Asset. Assets should be used as entity images for Conference. What is the correct setting for a relation to M.Asset to make such use possible?",
+    options: ["Taxonomy Relation; Content Copied: Yes", "Entity Relation; Rendition Relation: Yes", "Entity Relation; Content Copied: Yes", "Taxonomy Relation; Path enabled: Yes"],
+    answer: 1,
+    exp: "Setting an Entity Relation with `Rendition Relation: Yes` enables Content Hub components to resolve and render the related asset's image files."
+  },
+  {
+    q: "A custom entity \"Presenter\" needs a cover image with the photo of a conference presenter. The relevant relations and components have been added. Which entity operation available on the search component's \"Output\" tab allows to update an entity cover image?",
+    options: ["Generate PDF", "Set as master", "Select Public Link", "Preview"],
+    answer: 1,
+    exp: "The 'Set as master' entity operation assigns the chosen related media asset as the primary master cover image for the entity."
+  },
+  {
+    q: "\"AssetTypeToAsset\" is a predefined relationship between the M.Asset definition and the M.AssetType taxonomy. What is the hierarchical role of M.AssetType, and what is its cardinality as configured in the \"AssetTypeToAsset\" settings?",
+    options: [
+      "M.AssetType is parent of M.Asset, Cardinality is one-to-many.",
+      "M.AssetType is parent of M.Asset, Cardinality is one-to-one.",
+      "M.AssetType is child of M.Asset, Cardinality is one-to-one.",
+      "M.AssetType is child of M.Asset, Cardinality is one-to-many."
+    ],
+    answer: 0,
+    exp: "In taxonomy relationships, the taxonomy (`M.AssetType`) acts as the Parent, while `M.Asset` acts as the Child in a One-to-Many cardinality."
+  },
+  {
+    q: "Assets chosen for an Excel export job should have public links to their original file. After downloading, a user finds that assets are missing hyperlinks in the resulting worksheet. What is the likely cause for the missing hyperlinks in the exported Excel file?",
+    options: [
+      "The assets must be archived before the public link can be used.",
+      "Some assets selected for export need their renditions refreshed.",
+      "The Excel export operation does not support public links.",
+      "Some assets selected for export do not have public links for the original file."
+    ],
+    answer: 3,
+    exp: "Excel exports cannot construct hyperlinks if the specific public link record for the 'Original' rendition has not been generated for those assets."
+  },
+  {
+    q: "One of the asset types on M.AssetType taxonomy is associated with the Azure AI media processing engine. Which type of metadata can be added to the asset associated with such an asset type?",
+    options: ["AssetMedia, AssetType and File type", "DRM media, DRM location, DRM timespan", "Vision tags, Vision colors, and Vision description", "Annotations, Media, Usage Rights"],
+    answer: 2,
+    exp: "Azure Computer Vision extracts tags, dominant colors, and descriptive captions directly into the asset's Vision metadata members."
+  },
+  {
+    q: "An administrator created a new taxonomy to store months of the year. Rather than using the default alphabetic sort order, what is the configuration for a taxonomy to permit ordering months in their natural order?",
+    options: ["Allow manual sorting: Toggled on", "Taxonomy-enabled definition: Toggled on", "Path-enabled definition: Toggled on", "Allow manual sorting: Toggled off"],
+    answer: 0,
+    exp: "Enabling 'Allow manual sorting' allows administrators to arrange items in custom chronological order instead of automatic alphabetical sorting."
+  },
+  {
+    q: "To set up the \"Extract archives\" processing task for a zip archive with images added to the DAM, a user must configure the appropriate settings. Which system-defined taxonomy is responsible for setting up such tasks?",
+    options: ["M.AssetType", "M.DRM.Media", "M.AssetUsage", "M.AssetMedia"],
+    answer: 0,
+    exp: "`M.AssetType` taxonomy items hold the media processing flow configuration triggers (e.g., zip files assigned to an Archive type trigger extraction)."
+  },
+  {
+    q: "A new property named \"Social Media Channel\" will be added to the M.Asset definition. This property should be a hidden text field that only becomes visible on the Asset detail page when the Asset type is set to \"Social Media Asset\". How should this new member be configured?",
+    options: [
+      "String, Conditional is toggled on: show if AssetTypeToAsset is \"Social Media Asset\"",
+      "Relation, Conditional is toggled on: show if AssetTypeToAsset is \"Social Media Asset\"",
+      "Option List, Conditional is toggled on: show if AssetTypeToAsset is \"Social Media Asset\"",
+      "String, Secured is toggled on, Required is toggled on: if AssetTypeToAsset is \"Social Media Asset\""
+    ],
+    answer: 0,
+    exp: "Conditional visibility is configured on string property members by toggling 'Conditional' and specifying the parent relation value rule."
+  },
+  {
+    q: "In the M.Asset definition, a new member must store a single item selected from a list and be utilized in a security policy rule. What is the appropriate member type for this requirement?",
+    options: ["Relation", "String:JSON", "Option list", "Taxonomy"],
+    answer: 3,
+    exp: "Security policy rules can evaluate relationships to Taxonomies; they cannot filter on standard option lists or generic strings."
+  },
+  {
+    q: "A user would like to enable the import of Excel files to mass-update the properties of existing entities. What component should the user set up?",
+    options: ["Entity operations", "Creation", "Selection", "Search"],
+    answer: 1,
+    exp: "The Creation component hosts the Excel import feature used both for creating new records and batch-updating existing entities."
+  },
+  {
+    q: "Which object contains the raw JSON payload that is posted to an action script via its shared URL using the http protocol?",
+    options: ["Context.Target", "Context.Result", "Context.Data", "Context.Url"],
+    answer: 2,
+    exp: "`Context.Data` provides access to incoming raw JSON request bodies when an action script is executed via an HTTP WebApi trigger."
+  },
+  {
+    q: "Which member of Content Hub SDK Clients namespace can be used to retrieve any entity in the Content Hub as a generic entity object given its user id value?",
+    options: ["IEntitiesClient", "IContextClient", "IEntityDefinitionsClient", "ICultureClient"],
+    answer: 0,
+    exp: "`IEntitiesClient` (accessible via `MClient.Entities`) retrieves and updates entities by ID."
+  },
+  {
+    q: "Which one of the following objects defined in Clients namespace of Content Hub SDK is used to perform all CRUD (Create-Read-Update-Delete) operations on any type of entity in the Content Hub?",
+    options: ["ICultureClient", "IEntityDefinitionsClient", "IQueryingClient", "IEntitiesClient"],
+    answer: 3,
+    exp: "`IEntitiesClient` is the primary interface for creating, reading, updating, and deleting entities in Content Hub."
+  },
+  {
+    q: "Which of the following lines of code uses the IQueryingClient interface to run a query asynchronously that by default returns only one entry?",
+    options: ["await MClient.Querying.SingleIdAsync(query)", "await MClient.Querying.QueryAsync(query)", "await MClient.Querying.ID(query)", "await MClient.Querying.SingleAsync(query)"],
+    answer: 3,
+    exp: "`MClient.Querying.SingleAsync(query)` executes a query and returns a single matching `IEntity` result."
+  },
+  {
+    q: "Which of the following types of data do action scripts in the Content Hub process when the execution source is WebApi?",
+    options: ["Raw TEXT", "JavaScript", "XML", "Raw JSON"],
+    answer: 3,
+    exp: "Content Hub WebApi endpoints accept incoming requests in Raw JSON format, serialized into `Context.Data`."
+  },
+  {
+    q: "Which object in the action script context can be used to return data back in response to the HTTP POST?",
+    options: ["Context.Url", "Context.Result", "Context.File", "Context.Data"],
+    answer: 1,
+    exp: "`Context.Result` is populated in an action script to return custom response payloads back to HTTP callers."
+  },
+  {
+    q: "Which line of code will set the Title property of an asset, \"current\", to the value stored in a JToken, identified by \"myToken\"?",
+    options: [
+      "current.SetPropertyValue(\"Title\", myToken.ToString());",
+      "current.SetProperty(\"Title\", myToken.ToString());",
+      "current.Title = myToken;",
+      "await current.SetPropertyValueAsync(\"Title\", myToken.Value());"
+    ],
+    answer: 0,
+    exp: "`IEntity.SetPropertyValue(string propertyName, object value)` is the synchronous in-memory method to set property values."
+  },
+  {
+    q: "Which of the following lines of code will execute a query asynchronously and return a result set containing one or more entities?",
+    options: ["MClient.Querying.QueryAsync(query);", "MClient.Querying.Id(query);", "MClient.Querying.SingleIdAsync(query);", "MClient.Querying.SingleAsync(query);"],
+    answer: 0,
+    exp: "`MClient.Querying.QueryAsync(query)` returns an `IEntityQueryResult` containing multiple matching entity records."
+  },
+  {
+    q: "Choose the correct statement about in process actions executed by triggers.",
+    options: [
+      "They block the UI for all users in the system.",
+      "They do not block the UI.",
+      "They block the UI until completed and control is returned.",
+      "They only block the UI if there are asynchronous updates to storage."
+    ],
+    answer: 2,
+    exp: "In-process triggers run synchronously in the context of the user's web session, blocking the UI until completion."
+  },
+  {
+    q: "All scripts running in the Content Hub environment inherit public access to two objects inherited from the \"BaseScriptScope\" class for the duration of their runtime. Choose the correct from the list below.",
+    options: ["MClient, Context", "File, Asset", "M.Asset, M.AssetType", "Data, Result"],
+    answer: 0,
+    exp: "`BaseScriptScope` provides the global runtime context via `MClient` (the SDK client) and `Context` (execution state)."
+  },
+  {
+    q: "Entities stored in the Content Hub have their data structure defined by an entity definition. Which one of the following is true of properties defined in an entity definition?",
+    options: [
+      "They are files stored in the cloud.",
+      "They are an entire record of data that describes an object in totality.",
+      "They are separate entities with unique IDs.",
+      "They are a unit of data in a record describing an entity attribute."
+    ],
+    answer: 3,
+    exp: "Properties are individual scalar attributes (string, int, datetime, boolean, etc.) describing a unit of data on an entity."
+  },
+  {
+    q: "An internal script has been written to respond to an UI event on the Asset detail page when the user clicks one of the entity operation buttons. Which action type is necessary to call a script when an entity operation button is clicked?",
+    options: ["Start State Machine", "Action Script", "Azure Event Hub", "Azure Message Bus"],
+    answer: 1,
+    exp: "Entity operations configured on pages invoke an Action of type 'Action Script'."
+  },
+  {
+    q: "User sign-in scripts should be implemented with caution. What is the main reason for that?",
+    options: [
+      "A wrongly written user sign-in script can prevent assets from being processed.",
+      "A wrongly written user sign-in script can lock users out, including superusers.",
+      "A wrongly written user sign-in script can lock users out, excluding superusers.",
+      "A wrongly written user sign-in script can cause damage to the schema."
+    ],
+    answer: 1,
+    exp: "Sign-in scripts execute on every authentication; an unhandled exception or bug can lock all users out of the system, including superusers."
+  },
+  {
+    q: "Which of the following is the correct Content Hub REST API call if you wish to get a JSON response containing an entity's properties and relations? The API call is intended to be used with an HTTP GET. i.e, from your web browser or POSTMAN.",
+    options: ["/api/entities/{id}", "/api/status/", "/api/{id}", "/api/entitydefinitions/{id}"],
+    answer: 0,
+    exp: "GET `/api/entities/{id}` retrieves the full JSON representation of an entity, including its properties and relation links."
+  },
+  {
+    q: "In the Content Hub environment, which of the following defines a member that is a relation?",
+    options: [
+      "A reference based on entity id that serves as an association to one or more entities in the Content Hub",
+      "A field of data that describes one unique attribute of the entity.",
+      "An entire record of data that describes an entity in totality.",
+      "A custom field, which links the entity to an option list."
+    ],
+    answer: 0,
+    exp: "Relations store pointer links based on entity IDs to associate entities with one another."
+  },
+  {
+    q: "Which of the following defines an entity in the context of the Content Hub?",
+    options: ["Any item of data, i.e. a JToken", "An option list", "A data record with a unique id", "A binary record of data in an encoded format"],
+    answer: 2,
+    exp: "An entity in Content Hub is a distinct database record structured by an entity definition, identifiable by its unique integer ID."
+  },
+  {
+    q: "Which one of the following is the object created by the scripting host environment that models the data posted from a page in the Content Hub environment by an authenticated user and available to the runtime environment in the scripting host?",
+    options: ["Context", "MClient", "Data", "Logger"],
+    answer: 2,
+    exp: "`Data` contains the raw posted payload passed into the script execution environment."
+  },
+  {
+    q: "A trigger has been developed to fire when an asset is submitted for review. The use case requires the user to be blocked by the UI from any further actions until the operation has completed and control is returned to the user. Which is the correct setting for the \"Execution type\" for this process?",
+    options: ["In process", "No execution type", "In background", "Out of process"],
+    answer: 0,
+    exp: "'In process' triggers run synchronously within the current HTTP request cycle, keeping the UI locked until completed."
+  },
+  {
+    q: "A script has been created to check if a user login was successful using internal authentication or an external SSO provider; if the user logged in externally, it takes further action. What type of script is needed for this task?",
+    options: ["Action", "User sign-in", "Shared", "Metadata processing"],
+    answer: 1,
+    exp: "'User sign-in' scripts intercept the authentication flow to perform post-login validation, group assignment, or profile sync."
+  },
+  {
+    q: "A shared script is used by multiple other scripts. Changes are made to the shared script, and it is rebuilt. What will happen to all the scripts affected?",
+    options: [
+      "All dependent scripts will also be rebuilt to keep the integrity of the entire dependency chain.",
+      "All dependent scripts will be deactivated and should be activated manually.",
+      "The dependency chain will be violated and rebuilding a shared script will cause an error.",
+      "Only the shared script will be rebuilt; the dependent scripts must be rebuilt manually."
+    ],
+    answer: 0,
+    exp: "Content Hub automatically recompiles all dependent scripts when a shared script is rebuilt to ensure assembly integrity."
+  },
+  {
+    q: "Jesper is setting up a metadata field for licensing terms on an entity definition related to an asset. The field needs to support category groups and hierarchical search facets for assets. Which entity definition type is most appropriate?",
+    options: ["Option List", "Taxonomy", "String", "Taxonomy Entity"],
+    answer: 1,
+    exp: "Taxonomies allow hierarchical parent-child relationships and integrate natively into faceted search filters."
+  },
+  {
+    q: "A developer is retrieving asset metadata for a website using Experience Edge. Which of the following best describes the type of API and response format used for this integration?",
+    options: ["Experience Edge GraphQL API with JSON output", "SOAP API with binary metadata", "Webhooks with YAML payloads", "REST API with XML responses"],
+    answer: 0,
+    exp: "Sitecore Experience Edge serves published content and assets using a high-performance GraphQL API delivering JSON responses."
+  },
+  {
+    q: "A developer finalizes an approved asset and wants it to be accessible to downstream channels such as websites or external delivery systems. What action makes the asset available to those systems via Content Hub's publishing mechanism?",
+    options: [
+      "Publish the asset entity to Experience Edge",
+      "Enable public download permissions on the asset file",
+      "Change the asset's lifecycle status to \"Archived\"",
+      "Create a new version of the asset with an open access token"
+    ],
+    answer: 0,
+    exp: "Publishing the asset entity to Sitecore Experience Edge pushes metadata and CDN media references to the global edge network."
+  },
+  {
+    q: "A developer is extending the M.Asset definition to include a new metadata field called \"Region,\" which will store a single text value describing where the asset will be used. What is true of the new member being added?",
+    options: [
+      "It is a unique entity that holds a collection of other records related to the asset.",
+      "It is a taxonomy item that determines the entity's publishing visibility.",
+      "It is a media file stored separately in Azure Blob Storage.",
+      "It is a property which stores a single data value describing one attribute of the asset."
+    ],
+    answer: 3,
+    exp: "A property member stores a single discrete scalar value (e.g., text, number, date) directly on the entity record."
+  },
+  {
+    q: "A developer is customizing the Asset Detail page in Content Hub to display related project data and enable inline editing of metadata fields. Which component should be added to the page layout to display entity member fields and related entities?",
+    options: ["Entity Image", "Search Component", "Entity Header", "Entity Details"],
+    answer: 3,
+    exp: "The Entity Details component is the primary layout component used to display and inline-edit properties and relations of an entity."
+  },
+  {
+    q: "Which method of the Entities client is used to save or update an asset entity in Content Hub?",
+    options: ["UpdateAsync(IEntity entity)", "PostAsync(IEntity entity)", "SaveAsync(IEntity entity)", "CreateAsync(IEntity entity)"],
+    answer: 2,
+    exp: "In the Content Hub Web SDK, `MClient.Entities.SaveAsync(IEntity entity)` handles both inserts and updates for entities."
+  },
+  {
+    q: "A developer is tasked with extending the Content Hub schema to include a new metadata field for assets. What is the primary role of the Content Hub Schema in this process?",
+    options: [
+      "It provides a user interface for asset management.",
+      "It defines the structure and relationships of all entities.",
+      "It manages user permissions and access control.",
+      "It handles the storage and retrieval of binary files."
+    ],
+    answer: 1,
+    exp: "The Schema defines the structural blueprints (definitions, properties, relations, and data types) for entities in Content Hub."
+  },
+
+  // --- Section 2: Security, DRM, SDK & Processing (73 to 100) ---
+  {
+    q: "Which security policy configuration is used to grant a user group read and modify access ONLY to assets where AssetTypeToAsset is \"Marketing\"?",
+    options: [
+      "Create an Action Script on login to filter entity queries.",
+      "Under Manage > Policies, create a policy rule targeting definition M.Asset with condition AssetTypeToAsset = Marketing, and assign Read/Modify rights.",
+      "Set the \"Secured\" toggle on the AssetTypeToAsset relation to Enabled and add the user group.",
+      "Enable \"Restricted\" mode on the Assets search page component."
+    ],
+    answer: 1,
+    exp: "Policy rules define permissions on an entity definition scoped by specific relational conditions (e.g., Taxonomy = Marketing) and assign entity rights to user groups."
+  },
+  {
+    q: "What happens when a user group has no explicit policy rule defined for an entity definition in Content Hub?",
+    options: [
+      "All members of the group are granted full administrative access.",
+      "The system defaults to Deny (closed security model); users have no permissions on that definition.",
+      "Users inherit permissions from the Superusers group.",
+      "Users receive Read-Only permissions by default."
+    ],
+    answer: 1,
+    exp: "Content Hub operates on a closed security model: access is denied unless explicitly granted by a policy rule."
+  },
+  {
+    q: "Which of the following is true regarding Superuser accounts in Sitecore Content Hub?",
+    options: [
+      "Superusers are bound by security policy rules defined under Manage > Policies.",
+      "Superusers bypass all security policy rules, data restrictions, and UI page permissions.",
+      "Superusers cannot run Web SDK scripts.",
+      "Superuser status can only be granted to external SSO accounts."
+    ],
+    answer: 1,
+    exp: "Superusers have unrestricted access and bypass all policy rules, data filters, and UI permissions across the entire platform."
+  },
+  {
+    q: "In Digital Rights Management (DRM), what occurs when an asset's associated contract expires?",
+    options: [
+      "The asset is moved to the Trash bin automatically.",
+      "Content Hub permanently purges all original files and intermediate renditions.",
+      "Users without DRM bypass privileges can no longer download or generate public links for that asset.",
+      "The asset definition is locked from administrative schema edits."
+    ],
+    answer: 2,
+    exp: "When a DRM contract expires, normal users are blocked from downloading, ordering, or creating public links for the asset."
+  },
+  {
+    q: "Which entity definition represents a DRM contract governing asset usage rights in Sitecore Content Hub?",
+    options: ["M.DRM.Contract", "M.DRM.Profile", "M.Contract", "M.AssetUsage"],
+    answer: 0,
+    exp: "`M.DRM.Contract` stores rights agreements, licensing periods, territories, and channel permissions."
+  },
+  {
+    q: "When configuring a media processing flow for image assets, which task converts raster images into preview renditions like web or preview?",
+    options: [
+      "Document processing worker",
+      "Image conversion task (Media processing matrix)",
+      "Azure Vision AI task",
+      "Archival packaging task"
+    ],
+    answer: 1,
+    exp: "Image conversion tasks within the Media Processing flow matrix execute resizing, color conversion, and format transformation into web/preview renditions."
+  },
+  {
+    q: "Where in Content Hub do you configure watermarks to be stamped automatically onto downloaded asset renditions?",
+    options: [
+      "Media Processing Flows > Conversion configurations",
+      "Schema Manager under M.File",
+      "Portal Settings under Themes",
+      "Experience Edge delivery profiles"
+    ],
+    answer: 0,
+    exp: "Watermarking is defined inside the media processing conversion task settings for specified renditions."
+  },
+  {
+    q: "An administrator wants to trigger an action script whenever an asset's lifecycle status transitions from \"Created\" to \"UnderReview\". Which condition setting on the trigger is required?",
+    options: [
+      "Event: Entity created; Condition: FinalLifeCycleStatusToAsset Is Empty",
+      "Event: Entity updated; Condition: FinalLifeCycleStatusToAsset Has changes AND Equals UnderReview",
+      "Event: Entity deleted; Condition: Status equals Archived",
+      "Execution source: WebApi; Rule: Auto-review"
+    ],
+    answer: 1,
+    exp: "Status transitions are entity updates. The trigger checks that the relation `FinalLifeCycleStatusToAsset` 'Has changes' and currently equals 'UnderReview'."
+  },
+  {
+    q: "What is the primary operational difference between an \"In background\" trigger and an \"In process\" trigger?",
+    options: [
+      "In-background triggers run synchronously and block user interaction in the UI.",
+      "In-background triggers are queued into Azure Service Bus and execute asynchronously without blocking the user.",
+      "In-process triggers can only send emails and cannot modify entities.",
+      "In-background triggers execute before changes are written to the database (pre-commit)."
+    ],
+    answer: 1,
+    exp: "In-background triggers enqueue execution tasks asynchronously into Azure Service Bus, allowing the UI to return immediately to the user."
+  },
+  {
+    q: "Which of the following action types sends entity payloads out to an external enterprise integration hub without writing custom C# script code?",
+    options: [
+      "Action Script",
+      "Azure Service Bus / Azure Event Hub / Webhook",
+      "Start State Machine",
+      "Print Service"
+    ],
+    answer: 1,
+    exp: "Content Hub supports native messaging actions (Azure Service Bus, Azure Event Hubs, and Webhooks) to emit JSON event notifications out of the box."
+  },
+  {
+    q: "When configuring a relationship between M.Asset and a custom definition Campaign, which setting prevents an asset from being deleted if it is linked to an active Campaign?",
+    options: [
+      "Path relation",
+      "Rendition relation",
+      "Cardinality check",
+      "Delete rule: Restricted (or Prevent delete)"
+    ],
+    answer: 3,
+    exp: "Setting the Delete Rule to 'Restricted' blocks deletion of an entity as long as it has active related records in that relation."
+  },
+  {
+    q: "What is the effect of checking the \"Self-relation\" option when creating a relationship on an entity definition?",
+    options: [
+      "The entity can relate to entities of the exact same entity definition (e.g., Parent Asset to Child Asset).",
+      "The entity automatically creates a duplicate of itself upon save.",
+      "The entity links directly to user profiles.",
+      "The entity cannot have child relations."
+    ],
+    answer: 0,
+    exp: "Self-relations allow entities within the same definition to relate to one another, forming hierarchies or peer connections."
+  },
+  {
+    q: "What does the \"Allow manual sorting\" setting on a taxonomy definition provide?",
+    options: [
+      "It alphabetizes taxonomy labels in ascending order automatically.",
+      "It allows administrators and users to drag and drop or manually define the order in which taxonomy items appear in facets and selectors.",
+      "It enables sorting search results by relevance score.",
+      "It sorts files by file size."
+    ],
+    answer: 1,
+    exp: "Enabling manual sorting exposes reordering controls in the taxonomy management UI so items appear in custom defined sequences."
+  },
+  {
+    q: "Which Content Hub tool is used to package and migrate schema definitions, pages, triggers, and action scripts from a DEV sandbox to a QA sandbox?",
+    options: [
+      "Entity Import via Excel",
+      "Package Manager (Manage > Packages > Export / Import package)",
+      "REST API /api/migrations endpoint",
+      "Data Processing Service"
+    ],
+    answer: 1,
+    exp: "Package Manager (under Manage > Packages) exports and imports application schemas, scripts, triggers, and portal components."
+  },
+  {
+    q: "When importing a package zip file into an environment, what happens if an entity definition in the package has fields conflicting with the destination environment?",
+    options: [
+      "The import fails immediately and corrupts the destination schema.",
+      "The Package Import tool displays a diff/conflict analysis view, allowing administrators to review and resolve structural changes before applying.",
+      "All existing entities in the destination environment are wiped.",
+      "Conflicting fields are silently deleted."
+    ],
+    answer: 1,
+    exp: "The package import tool performs a pre-validation diff analysis, allowing administrators to preview changes, detect conflicts, and choose resolution actions."
+  },
+  {
+    q: "In an action script using the Web SDK, how do you set a many-to-many relation on an entity \"asset\" pointing to a list of category IDs (List<long> categoryIds)?",
+    options: [
+      "asset.SetPropertyValue(\"CategoryRelation\", categoryIds);",
+      "var relation = asset.GetRelation<IChildToManyParentsRelation>(\"CategoryToAsset\"); relation.Parents = categoryIds;",
+      "asset.Relations.Add(\"CategoryToAsset\", categoryIds);",
+      "await MClient.Relations.SaveAsync(\"CategoryToAsset\", categoryIds);"
+    ],
+    answer: 1,
+    exp: "Relational properties are accessed via `GetRelation<TRelation>(name)`. For child-to-parents relations, you assign the IDs to the `Parents` collection."
+  },
+  {
+    q: "How do you query for entities using the IQueryingClient when you only need their entity IDs and do not need full property data?",
+    options: [
+      "await MClient.Querying.QueryAsync(query);",
+      "await MClient.Querying.QueryIdsAsync(query);",
+      "await MClient.Entities.GetIdsAsync(query);",
+      "MClient.Search.GetOnlyIds(query);"
+    ],
+    answer: 1,
+    exp: "`QueryIdsAsync` queries the search index and returns only matching IDs, providing significantly faster performance than loading full entity objects."
+  },
+  {
+    q: "Which interface in the Content Hub Web SDK is used to inspect or alter schema definitions dynamically?",
+    options: ["IEntitiesClient", "IEntityDefinitionsClient", "ISchemaClient", "IDataDefinitionsClient"],
+    answer: 1,
+    exp: "`IEntityDefinitionsClient` (accessible through `MClient.EntityDefinitions`) manages entity definitions, member groups, and schema properties."
+  },
+  {
+    q: "What is the primary role of the \"Selection\" component on a Search portal page?",
+    options: [
+      "It provides a drop-down list of available search pages.",
+      "It provides a toolbar tracking checked assets and provides batch actions such as Edit in table, Download, and Add to collection.",
+      "It allows single-choice selection of facets.",
+      "It displays the login profile selection for the current user."
+    ],
+    answer: 1,
+    exp: "The Selection component manages items selected by the user and renders operations (download, edit in table, add to collection, etc.)."
+  },
+  {
+    q: "Which component allows users to annotate images or video frames directly within the Asset Details layout?",
+    options: [
+      "Entity Details component",
+      "Annotation component (Media viewer with annotation support)",
+      "HTML component",
+      "Selection component"
+    ],
+    answer: 1,
+    exp: "The Annotation component provides a media canvas for pin-point drawing, commenting, and frame-by-frame review directly on preview renditions."
+  },
+  {
+    q: "What is a Public Link entity in Content Hub?",
+    options: [
+      "An internal hyperlink connecting two unrelated assets.",
+      "A public URL generated on a specific asset rendition that delivers the file through Content Hub CDN without requiring user authentication.",
+      "A link to the Content Hub REST API documentation.",
+      "A link pointing to an external user account."
+    ],
+    answer: 1,
+    exp: "A Public Link creates an unauthenticated, publicly cacheable CDN URL pointing to a designated rendition of an asset."
+  },
+  {
+    q: "Can a Public Link be configured to automatically expire after a specific date and time?",
+    options: [
+      "No, public links are permanent and must be manually deleted.",
+      "Yes, by configuring the ExpirationDate property on the M.PublicLink entity record.",
+      "No, public link lifetimes are fixed at 30 days globally.",
+      "Only if the asset belongs to an archived collection."
+    ],
+    answer: 1,
+    exp: "`M.PublicLink` entities include an `ExpirationDate` property; once reached, CDN routing terminates access."
+  },
+  {
+    q: "When configuring Sitecore Experience Edge delivery for Content Hub, what schema configuration determines which entity fields are published?",
+    options: [
+      "Content Hub publishes all properties and relations by default with no filtering capability.",
+      "Publishing profiles and definitions configured under Experience Edge settings determine which properties and relations are indexed.",
+      "Only taxonomy fields can be sent to Experience Edge.",
+      "Fields must be marked as \"Secured\" to be published to Edge."
+    ],
+    answer: 1,
+    exp: "Experience Edge publishing profiles specify precisely which entity definitions, properties, and relations are published to the delivery GraphQL schema."
+  },
+  {
+    q: "How do downstream web applications query published content and media assets from Experience Edge?",
+    options: [
+      "Using the Experience Edge GraphQL API endpoint with an API key",
+      "Using SOAP web services with username/password authentication",
+      "By mounting an Azure Blob Storage share directly",
+      "By running SQL queries against the Content Hub database"
+    ],
+    answer: 0,
+    exp: "Applications query the globally distributed Experience Edge endpoint using GraphQL requests authenticated via an API delivery key."
+  },
+  {
+    q: "In an Action Script, how can you throw an error that interrupts an in-process operation and displays a user-friendly error notification in the UI?",
+    options: [
+      "MClient.Logger.Error(\"Operation aborted\");",
+      "throw new ApplicationException(\"Invalid submission\"); (or ValidationException)",
+      "Context.Abort();",
+      "return false;"
+    ],
+    answer: 1,
+    exp: "Throwing an exception in an in-process script aborts the transaction and displays the exception message to the user in the UI."
+  },
+  {
+    q: "Which tool inside the Content Hub administrative UI is used to test and validate Web SDK C# Action Scripts before attaching them to live triggers?",
+    options: [
+      "Manage > Scripting > View / Test (Script Editor with Test/Run compilation window)",
+      "Visual Studio Code extension only",
+      "The Browser Developer Console",
+      "The Jobs page"
+    ],
+    answer: 0,
+    exp: "The built-in Scripting UI contains a code editor with compilation testing tools and test payload runners."
+  },
+  {
+    q: "What is the function of the \"Content Repository\" taxonomy (M.ContentRepository) in the standard DAM data model?",
+    options: [
+      "It segregates assets into high-level silos (e.g., Standard vs. Restricted vs. Product repository) often used to control basic review pipelines and security visibility.",
+      "It stores database connection strings for Azure SQL.",
+      "It tracks Git repositories used by external page components.",
+      "It configures media processing matrix tiers."
+    ],
+    answer: 0,
+    exp: "`M.ContentRepository` isolates assets into functional partitions (such as Standard repository vs. Restricted assets), controlling editorial workflows and security scopes."
+  },
+  {
+    q: "When an asset is in the \"UnderReview\" lifecycle status, which portal page is primarily designed for content curators to approve, reject, or request changes on that asset?",
+    options: ["Assets page", "Review page", "Create page", "Archive page"],
+    answer: 1,
+    exp: "The Review page provides dedicated tools for curators to inspect pending assets, compare revisions, and approve or reject submissions."
+  },
+
+  // --- Section 3: Domain 4 — CMP (101 to 110) ---
+  {
+    q: "Which entity definition serves as the base data record for authoring and managing structured marketing content articles, blogs, and social posts in Content Hub CMP?",
+    options: ["M.Asset", "M.Content", "M.Publication", "M.CMP.Article"],
+    answer: 1,
+    exp: "`M.Content` is the core entity definition representing modular, structured content records in the Content Marketing Platform."
+  },
+  {
+    q: "In Content Hub CMP, which concept allows content authors to define structured field models (such as Headings, Body text, Call to Action, and Target Audience) for different types of content?",
+    options: [
+      "Taxonomy Hierarchies",
+      "Content Types (subtypes of M.Content)",
+      "Media Processing Matrix",
+      "Public Link Configurations"
+    ],
+    answer: 1,
+    exp: "Content Types inherit from `M.Content` and define specific member groups and properties required for distinct content deliverables."
+  },
+  {
+    q: "What is the primary mechanism used in CMP to manage translations and regional variations of a single M.Content record?",
+    options: [
+      "Creating completely separate M.Content records with different IDs",
+      "Enabling the Multi-language (Localized) toggle on properties and associating target cultures",
+      "Exporting to Excel and re-importing under a different sheet name",
+      "Creating parent-child self-relations on the taxonomy"
+    ],
+    answer: 1,
+    exp: "Localized properties allow an entity to maintain multi-language versions of text and relations under a single unified entity ID."
+  },
+  {
+    q: "In the CMP editorial workflow, what is the default initial state of a newly created content item before it is submitted for review?",
+    options: ["Draft (or In Progress)", "UnderReview", "Approved", "Published"],
+    answer: 0,
+    exp: "New content items start in the `Draft` (or In Progress) state until an author submits them for editorial review."
+  },
+  {
+    q: "How are external publishing targets (such as Twitter, Facebook, Sitecore XM/XP, or a corporate blog) modeled and associated with content items in CMP?",
+    options: [
+      "Through the M.Content.PublicationChannel taxonomy relation",
+      "Through the Media Processing Matrix",
+      "Through Azure Cold Blob storage settings",
+      "Via User Group policy rules"
+    ],
+    answer: 0,
+    exp: "Publication channels are modeled via the `M.Content.PublicationChannel` taxonomy, linking content items to their intended distribution destinations."
+  },
+  {
+    q: "An author needs to insert approved image assets into the body copy of an M.Content article. Which component on the Content Detail page enables authors to search, select, and embed DAM assets inline?",
+    options: [
+      "Creation Component",
+      "Rich Text Editor with DAM Inline Asset Integration",
+      "Selection Component",
+      "Gantt Chart View"
+    ],
+    answer: 1,
+    exp: "The Rich Text Editor includes an embedded DAM picker allowing authors to browse, select, and insert public links to approved assets inline."
+  },
+  {
+    q: "What is the function of the CMP Editorial Calendar view in Sitecore Content Hub?",
+    options: [
+      "To schedule Azure storage tier archiving jobs",
+      "To visualize, plan, and schedule content publication and campaigns across dates and channels",
+      "To inspect system user login audits",
+      "To manage media rendition matrix priorities"
+    ],
+    answer: 1,
+    exp: "The Editorial Calendar provides a visual interface for scheduling, coordinating, and viewing content publication dates and campaign timelines."
+  },
+  {
+    q: "When a content piece in CMP completes its final approval step, which mechanism typically transitions the content to downstream syndication channels or Sitecore Experience Edge?",
+    options: [
+      "A publishing workflow trigger executing an Action (e.g., Publish to Edge / Webhook)",
+      "Moving the asset manually to the Trash page",
+      "Rebuilding the schema definition index",
+      "Running an Excel Import operation"
+    ],
+    answer: 0,
+    exp: "State transition triggers fire upon content approval to invoke an Action that pushes the data to downstream systems or Experience Edge."
+  },
+  {
+    q: "In CMP, which relation links content items to the high-level marketing theme, brand initiative, or campaign they belong to?",
+    options: ["ContentToCampaign", "M.FileToContent", "AssetTypeToAsset", "M.ProjectTaskToAsset"],
+    answer: 0,
+    exp: "`ContentToCampaign` connects content records to their parent marketing campaign entity."
+  },
+  {
+    q: "Can a single M.Content entity have different field values for English (United States) and French (France) while maintaining the exact same entity ID?",
+    options: [
+      "No, Content Hub requires a new entity ID for every language variant.",
+      "Yes, because localized properties store cultural values keyed by culture code under the same entity ID.",
+      "Only if the entity is converted to a taxonomy.",
+      "Only for string fields; relations cannot vary across languages."
+    ],
+    answer: 1,
+    exp: "Localized properties store translation dictionaries keyed by culture ISO code within the same entity ID record."
+  },
+
+  // --- Section 4: Domain 6 — MRM (111 to 120) ---
+  {
+    q: "Which core entity definition represents a collaborative campaign, initiative, or folder-level container in Marketing Resource Management (MRM)?",
+    options: ["M.Project", "M.Task", "M.Stage", "M.CampaignContainer"],
+    answer: 0,
+    exp: "`M.Project` is the root container entity for tracking timelines, budgets, stages, and teams in MRM."
+  },
+  {
+    q: "In MRM, what entity represents an actionable unit of work assigned to a specific user or group with a deadline?",
+    options: ["M.Job", "M.ProjectTask", "M.WorkflowItem", "M.ActionStep"],
+    answer: 1,
+    exp: "`M.ProjectTask` models a distinct unit of work, defining assignees, deadlines, and required deliverables."
+  },
+  {
+    q: "An MRM project manager wants to standardize repetitive marketing efforts (such as a 'Quarterly Product Launch'). Which feature should be used to re-create stages, tasks, and team roles automatically?",
+    options: [
+      "Exporting the Project to Excel",
+      "Project Templates",
+      "Re-indexing the schema",
+      "Data Processing Workers"
+    ],
+    answer: 1,
+    exp: "Project Templates store standardized structures (stages, tasks, assignments) and can be instantiated repeatedly to launch projects."
+  },
+  {
+    q: "What is a 'Deliverable' in the context of an MRM Project Task?",
+    options: [
+      "The physical postal address where goods are shipped",
+      "An associated DAM asset (M.Asset) or CMP content piece (M.Content) that is being created, reviewed, or approved as the task output",
+      "The invoice generated upon project completion",
+      "The JSON log created by base action scripts"
+    ],
+    answer: 1,
+    exp: "Deliverables are the actual assets (`M.Asset`) or content items (`M.Content`) produced and submitted for sign-off within an MRM task."
+  },
+  {
+    q: "Which built-in visualization component allows project managers to view tasks along a chronological timeline with milestone dependencies?",
+    options: ["Gantt Chart view", "Kanban view", "Matrix view", "Faceted Tree view"],
+    answer: 0,
+    exp: "The Gantt Chart view displays project stages, task schedules, and dependencies along a calendar timeline."
+  },
+  {
+    q: "Which built-in visualization allows project teams to drag-and-drop tasks across status columns (e.g., Not Started, In Progress, In Review, Done)?",
+    options: ["Facets sidebar", "Kanban Board view", "Pivot Table component", "Annotation Viewer"],
+    answer: 1,
+    exp: "The Kanban Board component organizes tasks into visual swimlanes, allowing drag-and-drop status transitions."
+  },
+  {
+    q: "In an MRM Review Task, what capability allows multiple stakeholders to collaborate, draw callouts, and leave feedback directly on a visual deliverable?",
+    options: [
+      "External Page Component",
+      "Inline Annotations and Proofing Tool",
+      "Raw JSON Viewer",
+      "Excel Export"
+    ],
+    answer: 1,
+    exp: "Inline annotations and proofing tools allow reviewers to markup media files with callouts, pins, and comments."
+  },
+  {
+    q: "How are sequential or parallel work intervals organized inside an MRM Project?",
+    options: [
+      "Through Stages (M.Stage) configured inside the project lifecycle",
+      "By creating separate Azure Blob subdirectories",
+      "By modifying the M.File checksum",
+      "Through taxonomy facets on the Search page"
+    ],
+    answer: 0,
+    exp: "Stages (`M.Stage`) subdivide a project into sequential phases (e.g., Planning, Execution, Review, Closeout)."
+  },
+  {
+    q: "When all review tasks associated with an asset deliverable are marked 'Approved' in an MRM workflow, what state transition commonly occurs automatically on the asset?",
+    options: [
+      "The asset is permanently deleted from the database.",
+      "The asset's FinalLifeCycleStatus transitions from UnderReview to Approved.",
+      "The asset's renditions are expunged.",
+      "The asset is sent back to the Create page with Created status."
+    ],
+    answer: 1,
+    exp: "Completing task approvals automatically triggers the asset lifecycle state machine to transition the asset to `Approved`."
+  },
+  {
+    q: "Which role in an MRM Project has the authorization to add team members, change project deadlines, approve stages, and modify project budgets?",
+    options: ["Project Observer", "Project Leader / Manager", "External Contributor", "Viewer"],
+    answer: 1,
+    exp: "Project Leaders (Managers) have administrative authority over the project workspace, team assignments, and stage sign-offs."
+  }
+];
+
+// ===== APP =====
+const DOMAINS=["Schema & data model","Assets & DAM","Scripting & SDK","Triggers & actions","Security & DRM","Import, export & packaging","Pages & components","Delivery & integration","CMP","MRM"];
+// one digit per question (in bank order): index into DOMAINS
+const MAP="323263226632210116111155565550160000105101006222222223203370023320770620444441133300055222661177221188888888889999999999";
+const NOTES={
+11:"The explanation's phase list is incomplete. Sitecore also has Validation and Security phases. Its docs say Pre-commit is the only phase where scripts can modify the event's data. I found no official statement of the full order.",
+23:"Wording conflict: the question asks about the ORIGINAL rendition, but the keyed answer says public links for the PREVIEW rendition are missing. Compare with Q39, which names the original. Check this with your course material.",
+94:"I could not confirm the exact member name in this answer. Check it in Schema on M.PublicLink.",
+97:"Sitecore's script types page names ValidationException for Validation-phase scripts. Learn that one; I did not confirm ApplicationException.",
+98:"I could not confirm these menu and test-window names. Check them in your instance.",
+105:"I could not confirm this relation name. Check it in Schema on M.Content.",
+109:"I could not confirm this relation name. Check it in Schema on M.Content.",
+112:"I could not confirm this definition name. Check it in your instance's Schema."};
+const BANK=examQuestions.map((q,i)=>({...q,id:i+1,dom:+MAP[i]}));
+const KEY="chExam.v3";
+const blank=()=>({stats:{},flags:{},notes:{},history:[],session:null,theme:null});
+let store=blank(),canSave=true;
+try{store=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){canSave=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){canSave=false}}
+let S=null,tick=null,view="home",setup={mode:"practice",dom:"all",pool:"all",count:"",mins:"",pass:80,shufQ:false,shufO:true};
+const $=s=>document.querySelector(s),L="ABCD";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const isWrong=id=>store.stats[id]&&store.stats[id].last===false;
+function pool(){return BANK.filter(q=>(setup.dom==="all"||q.dom===+setup.dom)&&(setup.pool==="all"||(setup.pool==="wrong"&&isWrong(q.id))||(setup.pool==="flag"&&store.flags[q.id])||(setup.pool==="new"&&!store.stats[q.id])))}
+function theme(){const t=store.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}
+function toggleTheme(){store.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";save();theme()}
+function ask(msg,yes){const d=$("#dlg");$("#dlgMsg").textContent=msg;d.returnValue="";d.onclose=()=>{if(d.returnValue==="yes")yes()};d.showModal()}
+
+function start(ids){
+ let list=ids?ids.slice():pool().map(q=>q.id);
+ if(!list.length)return;
+ const n=parseInt(setup.count,10);
+ if(!ids&&n>0&&n<list.length){list=shuffle(list).slice(0,n);if(!setup.shufQ)list.sort((a,b)=>a-b)}
+ if(setup.shufQ)shuffle(list);
+ const order={};list.forEach(id=>order[id]=setup.shufO?shuffle([0,1,2,3]):[0,1,2,3]);
+ const mins=parseFloat(setup.mins)>0?parseFloat(setup.mins):list.length;
+ S={mode:setup.mode,list,order,i:0,ans:{},locked:{},out:{},pass:Math.min(100,Math.max(0,+setup.pass||0)),end:setup.mode==="exam"?Date.now()+mins*60000:null,t0:Date.now()};
+ store.session=S;save();view="quiz";render();runTimer();scrollTo(0,0);
+}
+function begin(ids){store.session?ask("This replaces your unfinished session. Continue?",()=>start(ids)):start(ids)}
+function resume(){S=store.session;view="quiz";render();runTimer()}
+function runTimer(){clearInterval(tick);if(!S||!S.end)return;const f=()=>{const left=Math.max(0,Math.round((S.end-Date.now())/1000));const el=$("#timer");if(el){el.textContent=clock(left);el.classList.toggle("low",left<300)}if(!left)finish()};tick=setInterval(f,500);f()}
+const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+function record(id,ok){const s=store.stats[id]||{seen:0,right:0};s.seen++;if(ok)s.right++;s.last=ok;store.stats[id]=s}
+function choose(o){const id=S.list[S.i];if(S.locked[id])return;S.ans[id]=o;if(S.out[id])S.out[id]=S.out[id].filter(x=>x!==o);save();render()}
+function strike(o){const id=S.list[S.i];const a=S.out[id]||[];S.out[id]=a.includes(o)?a.filter(x=>x!==o):a.concat(o);if(S.ans[id]===o)delete S.ans[id];save();render()}
+function reveal(){const id=S.list[S.i];if(S.ans[id]===undefined||S.locked[id])return;S.locked[id]=true;record(id,S.ans[id]===BANK[id-1].answer);save();render()}
+function go(i){if(i<0||i>=S.list.length)return;S.i=i;save();render()}
+function flag(id){store.flags[id]?delete store.flags[id]:store.flags[id]=1;save();render()}
+function note(id,v){v.trim()?store.notes[id]=v:delete store.notes[id];save()}
+function submit(){const n=S.list.filter(id=>S.mode==="exam"?S.ans[id]===undefined:!S.locked[id]).length;n?ask(`${n} question(s) are unanswered and will count as wrong. Finish now?`,finish):finish()}
+let R=null,rf="wrong";
+function finish(){
+ if(!S)return;clearInterval(tick);
+ // practice answers count only once revealed
+ if(S.mode==="practice")Object.keys(S.ans).forEach(id=>{if(!S.locked[id])delete S.ans[id]});
+ else S.list.forEach(id=>record(id,S.ans[id]===BANK[id-1].answer));
+ const right=S.list.filter(id=>S.ans[id]===BANK[id-1].answer).length;
+ R={...S,right,pct:Math.round(right/S.list.length*1000)/10,secs:Math.round(((S.end?Math.min(Date.now(),S.end):Date.now())-S.t0)/1000)};
+ store.history.unshift({date:new Date().toLocaleDateString(),mode:S.mode,right,total:S.list.length,pct:R.pct});store.history=store.history.slice(0,15);
+ store.session=null;S=null;save();rf=right===R.list.length?"all":"wrong";view="result";render();scrollTo(0,0);
+}
+function home(){clearInterval(tick);view="home";render()}
+
+function domBars(rows){return rows.map(([n,r,t])=>`<div class="dom"><div class="row between"><span>${esc(n)}</span><span>${r}/${t} (${Math.round(r/t*100)}%)</span></div><div class="bar"><i style="width:${r/t*100}%"></i></div></div>`).join("")}
+function homeHTML(){
+ const seen=BANK.filter(q=>store.stats[q.id]).length,ok=BANK.filter(q=>store.stats[q.id]&&store.stats[q.id].last).length,wr=BANK.filter(q=>isWrong(q.id)).length,fl=Object.keys(store.flags).length;
+ const n=pool().length;
+ const weak=DOMAINS.map((d,i)=>{const a=BANK.filter(q=>q.dom===i&&store.stats[q.id]);return[d,a.filter(q=>store.stats[q.id].last).length,a.length]}).filter(x=>x[2]).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);
+ const opt=(v,t,c)=>`<option value="${v}" ${String(c)===String(v)?"selected":""}>${esc(t)}</option>`;
+ return `${canSave?"":'<div class="box warn">This browser is blocking storage, so progress will be lost when you close the page.</div>'}
+ ${store.session?`<div class="card row between"><span>You have an unfinished ${store.session.mode} session (question ${store.session.i+1} of ${store.session.list.length}).${store.session.end?" The exam timer keeps running.":""}</span><button class="btn" onclick="resume()">Resume</button></div>`:""}
+ <div class="card grid"><div class="stat"><b>${seen}/${BANK.length}</b>Attempted</div><div class="stat"><b>${ok}</b>Correct on last try</div><div class="stat"><b>${wr}</b>In mistake bank</div><div class="stat"><b>${fl}</b>Flagged</div></div>
+ <div class="card"><h2>Start a session</h2>
+ <div class="grid">
+ <label class="pick"><input type="radio" name="mode" ${setup.mode==="practice"?"checked":""} onchange="set('mode','practice')"> <b>Practice</b><div class="muted">Answer and explanation after each question</div></label>
+ <label class="pick"><input type="radio" name="mode" ${setup.mode==="exam"?"checked":""} onchange="set('mode','exam')"> <b>Exam simulation</b><div class="muted">Timed, with results only at the end</div></label></div>
+ <div class="grid" style="margin-top:14px">
+ <label class="field">Topic<select onchange="set('dom',this.value)">${opt("all","All topics",setup.dom)}${DOMAINS.map((d,i)=>opt(i,`${d} (${BANK.filter(q=>q.dom===i).length})`,setup.dom)).join("")}</select></label>
+ <label class="field">Questions from<select onchange="set('pool',this.value)">${opt("all","Whole bank",setup.pool)}${opt("new","Not attempted yet",setup.pool)}${opt("wrong","My mistake bank",setup.pool)}${opt("flag","Flagged",setup.pool)}</select></label>
+ <label class="field">How many (blank = all)<input type="number" min="1" value="${esc(setup.count)}" onchange="set('count',this.value)"></label>
+ ${setup.mode==="exam"?`<label class="field">Minutes (blank = 1 per question)<input type="number" min="1" value="${esc(setup.mins)}" onchange="set('mins',this.value)"></label>`:""}
+ <label class="field">Target score %<input type="number" min="0" max="100" value="${esc(setup.pass)}" onchange="set('pass',this.value)"></label></div>
+ <div class="row" style="margin:14px 0"><label><input type="checkbox" ${setup.shufQ?"checked":""} onchange="set('shufQ',this.checked)"> Shuffle questions</label><label><input type="checkbox" ${setup.shufO?"checked":""} onchange="set('shufO',this.checked)"> Shuffle answer options</label></div>
+ <button class="btn" ${n?"":"disabled"} onclick="begin()">Start (${parseInt(setup.count,10)>0?Math.min(n,parseInt(setup.count,10)):n} questions)</button>
+ ${n?"":'<p class="muted">No questions match this topic and source.</p>'}
+ <p class="muted" style="margin-top:10px">The target score and time limit are your own study settings. Check the official exam guide for the real ones.</p></div>
+ ${weak.length?`<div class="card"><h2>Topic strength (weakest first)</h2>${domBars(weak)}</div>`:""}
+ ${store.history.length?`<div class="card"><h2>Recent attempts</h2>${store.history.map(h=>`<div class="row between muted"><span>${esc(h.date)} · ${h.mode}</span><span>${h.right}/${h.total} (${h.pct}%)</span></div>`).join("")}</div>`:""}
+ <div class="card"><h2>Study library</h2><div class="row"><button class="btn alt" onclick="view='library';render()">Browse and search all questions</button><button class="btn alt" onclick="exportData()">Back up progress</button><label class="btn alt">Restore backup<input type="file" accept=".json" hidden onchange="importData(this)"></label><button class="btn alt" onclick="ask('Erase all progress, flags and notes?',()=>{store={...blank(),theme:store.theme};save();render()})">Reset progress</button></div></div>`;
+}
+function set(k,v){setup[k]=v;render()}
+function quizHTML(){
+ const id=S.list[S.i],q=BANK[id-1],lock=!!S.locked[id],a=S.ans[id],ord=S.order[id],exam=S.mode==="exam";
+ const done=S.list.filter(x=>exam?S.ans[x]!==undefined:S.locked[x]).length,right=S.list.filter(x=>S.locked[x]&&S.ans[x]===BANK[x-1].answer).length;
+ const opts=ord.map((o,p)=>{let c="",m="";if(lock){if(o===q.answer){c="ok";m="✔ Correct"}else if(o===a){c="bad";m="✘ Your pick"}}else if(a===o)c="sel";if((S.out[id]||[]).includes(o))c+=" out";
+  return `<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><label class="opt ${c}" style="flex:1"><input type="radio" name="o" id="o${p}" ${a===o?"checked":""} ${lock?"disabled":""} onchange="choose(${o});document.getElementById('o${p}').focus()"><b>${L[p]}.</b><span class="t">${fmt(q.options[o])}${m?`<b style="display:block;text-decoration:none">${m}</b>`:""}</span></label>${lock?"":`<button class="x" style="margin-top:12px" title="Cross out option ${L[p]}" aria-label="Cross out option ${L[p]}" onclick="strike(${o})">✂</button>`}</div>`}).join("");
+ return `<div class="card"><div class="row between"><b>Question ${S.i+1} of ${S.list.length}</b><span class="muted">${exam?`Answered ${done} · Time left <span class="timer" id="timer"></span>`:`Score ${right}/${done}`}</span></div><div class="bar" style="margin-top:8px"><i style="width:${done/S.list.length*100}%"></i></div></div>
+ <div class="card"><div class="row between"><span class="row"><span class="tag">${esc(DOMAINS[q.dom])}</span><span class="muted">Bank #${id}</span></span><button class="btn alt" aria-pressed="${!!store.flags[id]}" onclick="flag(${id})">${store.flags[id]?"⚑ Flagged":"⚐ Flag"}</button></div>
+ <fieldset><legend class="qtext">${fmt(q.q)}</legend>${opts}</fieldset>
+ <div aria-live="polite">${lock?`<div class="box ${a===q.answer?"ok":"bad"}"><b>${a===q.answer?"Correct!":`Incorrect. The correct answer is ${L[ord.indexOf(q.answer)]}.`}</b></div><div class="box info"><b>Explanation</b><div>${fmt(q.exp)}</div></div>${NOTES[id]?`<div class="box warn"><b>Verify this one:</b> ${esc(NOTES[id])}</div>`:""}`:""}</div>
+ <details ${store.notes[id]?"open":""}><summary>My note</summary><textarea aria-label="My note" oninput="note(${id},this.value)">${esc(store.notes[id]||"")}</textarea></details>
+ <div class="row between" style="margin-top:14px"><button class="btn alt" ${S.i?"":"disabled"} onclick="go(${S.i-1})">← Previous</button><div class="row">${!exam&&!lock?`<button class="btn" ${a===undefined?"disabled":""} onclick="reveal()">OK &amp; Reveal</button>`:""}<button class="btn alt" ${S.i<S.list.length-1?"":"disabled"} onclick="go(${S.i+1})">Next →</button></div></div></div>
+ <div class="card"><div class="row between"><div class="row"><button class="btn alt" onclick="home()">Save &amp; exit</button></div><button class="btn" onclick="submit()">${exam?"Submit exam":"Finish & see results"}</button></div>
+ <div class="palette">${S.list.map((x,i)=>{let c="";if(S.locked[x])c=S.ans[x]===BANK[x-1].answer?"ok":"bad";else if(S.ans[x]!==undefined)c="done";return`<button class="${c} ${i===S.i?"cur":""} ${store.flags[x]?"flag":""}" aria-label="Go to question ${i+1}${c?", "+({ok:"correct",bad:"incorrect",done:"answered"}[c]):""}" onclick="go(${i})">${i+1}</button>`}).join("")}</div>
+ <p class="muted" style="margin-top:8px">Keys: A–D or 1–4 select · Enter reveal or next · ← → move · F flag</p></div>`;
+}
+function itemHTML(q,user,showUser){return `<div class="item"><div class="muted">#${q.id} · ${esc(DOMAINS[q.dom])}${store.flags[q.id]?" · ⚑ flagged":""}</div><b>${fmt(q.q)}</b>
+ ${showUser&&user!==q.answer?`<div style="color:var(--bad)">Your answer: ${user===undefined?"not answered":fmt(q.options[user])}</div>`:""}<div style="color:var(--ok)">Correct: ${fmt(q.options[q.answer])}</div><div class="muted">${fmt(q.exp)}</div>${NOTES[q.id]?`<div class="box warn">${esc(NOTES[q.id])}</div>`:""}${store.notes[q.id]?`<div>📝 ${esc(store.notes[q.id])}</div>`:""}</div>`}
+function resultHTML(){
+ const wrong=R.list.filter(id=>R.ans[id]!==BANK[id-1].answer);
+ const rows=DOMAINS.map((d,i)=>{const a=R.list.filter(id=>BANK[id-1].dom===i);return[d,a.filter(id=>R.ans[id]===BANK[id-1].answer).length,a.length]}).filter(x=>x[2]).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);
+ const show=R.list.filter(id=>rf==="all"||(rf==="wrong"&&wrong.includes(id))||(rf==="flag"&&store.flags[id]));
+ return `<div class="card" style="text-align:center"><h2>Session complete</h2><div class="score">${R.pct}%</div><p>${R.right} of ${R.list.length} correct · time ${clock(R.secs)}</p><div class="box ${R.pct>=R.pass?"ok":"bad"}">${R.pct>=R.pass?"You met":"You are below"} your ${R.pass}% target.</div>
+ <div class="row noprint" style="justify-content:center">${wrong.length?`<button class="btn" onclick="begin([${wrong}])">Retry ${wrong.length} missed</button>`:""}<button class="btn alt" onclick="begin([${R.list}])">Retake this set</button>${wrong.length?'<button class="btn alt" onclick="exportMistakes()">Download mistakes</button>':""}<button class="btn alt" onclick="print()">Print</button><button class="btn alt" onclick="home()">Home</button></div></div>
+ <div class="card"><h2>Score by topic (weakest first)</h2>${domBars(rows)}</div>
+ <div class="card"><div class="row between"><h2>Review</h2><select class="noprint" aria-label="Filter review" onchange="rf=this.value;render()">${[["wrong","Missed only"],["flag","Flagged"],["all","All questions"]].map(([v,t])=>`<option value="${v}" ${rf===v?"selected":""}>${t}</option>`).join("")}</select></div>${show.map(id=>itemHTML(BANK[id-1],R.ans[id],true)).join("")||'<p class="muted">Nothing to show for this filter.</p>'}</div>`;
+}
+function libraryHTML(){return `<div class="card"><div class="row between"><h2>Study library</h2><button class="btn alt" onclick="home()">Home</button></div><input type="search" id="find" placeholder="Search questions, answers, explanations, notes" aria-label="Search" style="width:100%" oninput="search(this.value)"><div id="found"></div></div>`}
+function search(v){const t=v.toLowerCase();const a=BANK.filter(q=>[q.q,q.options[q.answer],q.exp,DOMAINS[q.dom],store.notes[q.id]||""].join(" ").toLowerCase().includes(t));$("#found").innerHTML=`<p class="muted">${a.length} questions</p>`+a.map(q=>itemHTML(q)).join("")}
+function download(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportMistakes(){download("exam-mistakes.txt",R.list.filter(id=>R.ans[id]!==BANK[id-1].answer).map(id=>{const q=BANK[id-1];return`Q${id}. ${q.q}\nYour answer: ${R.ans[id]===undefined?"not answered":q.options[R.ans[id]]}\nCorrect: ${q.options[q.answer]}\nWhy: ${q.exp}\n${NOTES[id]?"Verify: "+NOTES[id]+"\n":""}${store.notes[id]?"My note: "+store.notes[id]+"\n":""}`}).join("\n"))}
+function exportData(){download("exam-progress.json",JSON.stringify(store))}
+function importData(el){const f=el.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!d||typeof d.stats!=="object"||!Array.isArray(d.history))throw 0;
+ // keep only well-formed data
+ const hist=d.history.map(h=>({date:String(h.date),mode:h.mode==="exam"?"exam":"practice",right:+h.right||0,total:+h.total||0,pct:+h.pct||0}));
+ store={...blank(),stats:d.stats||{},flags:d.flags||{},notes:d.notes||{},history:hist,theme:store.theme};save();render()}).catch(()=>ask("That file is not a valid progress backup.",()=>{}))}
+function render(){$("#app").innerHTML={home:homeHTML,quiz:quizHTML,result:resultHTML,library:libraryHTML}[view]();if(view==="library")search("");if(view==="quiz"&&S.end){const l=Math.max(0,Math.round((S.end-Date.now())/1000));$("#timer").textContent=clock(l);$("#timer").classList.toggle("low",l<300)}}
+document.addEventListener("keydown",e=>{
+ if(view!=="quiz"||$("#dlg").open||e.ctrlKey||e.metaKey||e.altKey||/TEXTAREA|SELECT/.test(e.target.tagName))return;
+ const k=e.key.toLowerCase(),id=S.list[S.i];let p="abcd".indexOf(k);if(p<0)p="1234".indexOf(k);
+ if(k.length===1&&p>=0){choose(S.order[id][p])}
+ else if(k==="enter"){if(/BUTTON|SUMMARY/.test(e.target.tagName))return;e.preventDefault();if(S.mode==="practice"&&!S.locked[id])reveal();else go(S.i+1)}
+ else if((k==="arrowright"||k==="arrowleft")&&e.target.type!=="radio"){go(S.i+(k==="arrowright"?1:-1))}
+ else if(k==="f")flag(id);
+});
+theme();render();
+</script>
+</body>
+</html>
